@@ -19,7 +19,7 @@
   --glass-blur: saturate(160%) blur(16px);
   --accent: #5b7cfa;
   --accent-soft: rgba(91, 124, 250, 0.12);
-  --hero-bg: #0a0f1f;
+  --hero-bg: #04060c;
 }
 
 [data-theme="dark"] {
@@ -77,10 +77,10 @@ body {
   min-height: 560px;
   background-color: var(--hero-bg);
   background-image:
-    radial-gradient(900px 520px at 12% 18%, rgba(91, 124, 250, 0.55), transparent 62%),
-    radial-gradient(760px 460px at 88% 12%, rgba(20, 184, 166, 0.38), transparent 60%),
-    radial-gradient(1100px 620px at 62% 92%, rgba(139, 124, 246, 0.42), transparent 64%),
-    linear-gradient(140deg, #080c18 0%, #121b36 48%, #0a1020 100%);
+    radial-gradient(900px 520px at 12% 18%, rgba(70, 100, 235, 0.30), transparent 62%),
+    radial-gradient(760px 460px at 88% 12%, rgba(16, 170, 150, 0.20), transparent 60%),
+    radial-gradient(1100px 620px at 62% 92%, rgba(130, 100, 245, 0.26), transparent 64%),
+    linear-gradient(140deg, #04060c 0%, #0a1021 48%, #05070f 100%);
   background-attachment: fixed;
   background-size: cover;
   overflow: hidden;
@@ -113,8 +113,18 @@ body {
   }
 }
 
-#page-header.full_page #site-info {
+/* 全屏压光层：让流体鲜艳但不刺眼，同时保证标题可读 */
+#page-header.full_page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 8, 18, 0.48) 0%, rgba(4, 8, 18, 0.16) 38%, rgba(4, 8, 18, 0.34) 100%);
+}
+
+#page-header.full_page #site-info {
+  z-index: 3;
 }
 
 /* 标题区域柔光暗底，保证流体再亮文字也清晰 */
@@ -122,8 +132,8 @@ body {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -55% -18%;
-  background: radial-gradient(closest-side at 50% 50%, rgba(4, 8, 18, 0.62), rgba(4, 8, 18, 0.18) 62%, transparent 78%);
+  inset: -70% -24%;
+  background: radial-gradient(closest-side at 50% 50%, rgba(3, 6, 12, 0.72), rgba(3, 6, 12, 0.28) 58%, transparent 80%);
   pointer-events: none;
 }
 
@@ -136,19 +146,17 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: auto;
-  mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 1.4s ease;
 }
 
 #page-header.full_page.fluid-ready #fluid-hero {
   opacity: 1;
-  filter: saturate(1.15) brightness(1.08);
 }
 
 /* 流体接管后，静态极光退为底衬 */
 #page-header.full_page.fluid-ready::after {
-  opacity: 0.16;
+  opacity: 0.22;
 }
 
 /* 让鼠标事件穿到画布上 */
@@ -164,7 +172,7 @@ body {
 
 
 #page-header.full_page #scroll-down {
-  z-index: 2;
+  z-index: 3;
 }
 
 #page-header.full_page #site-title {

@@ -14,8 +14,8 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) return;
 
-  var DURATION = 720;
-  var MAX_RADIUS = 104;
+  var DURATION = 820;
+  var MAX_RADIUS = 132;
   var RING_DELAY = 90;
 
   var canvas = document.createElement('canvas');
@@ -74,6 +74,17 @@
         var p = e / DURATION;
         var radius = 6 + easeOutCubic(p) * (MAX_RADIUS - 6) * (1 - k * 0.28);
         var alpha = (1 - p) * (k === 0 ? 0.42 : 0.24);
+
+        // 水滴入水：先铺一层柔和光晕
+        if (k === 0) {
+          var glow = ctx.createRadialGradient(r.x, r.y, radius * 0.15, r.x, r.y, radius * 1.1);
+          glow.addColorStop(0, 'rgba(' + rgb + ',' + (alpha * 0.45).toFixed(3) + ')');
+          glow.addColorStop(1, 'rgba(' + rgb + ',0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, radius * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.beginPath();
         ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
